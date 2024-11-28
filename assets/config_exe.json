@@ -1,0 +1,89 @@
+{
+ "version": "auto-py-to-exe-configuration_v1",
+ "pyinstallerOptions": [
+  {
+   "optionDest": "noconfirm",
+   "value": true
+  },
+  {
+   "optionDest": "filenames",
+   "value": "C:/Users/flavio.pinheiro/PycharmProjects/botscreen/FATURAMENTO/SPP/197287_envio_de_prontuarios_spp_clean/main.py"
+  },
+  {
+   "optionDest": "onefile",
+   "value": false
+  },
+  {
+   "optionDest": "console",
+   "value": true
+  },
+  {
+   "optionDest": "icon_file",
+   "value": "C:/Users/flavio.pinheiro/PycharmProjects/botscreen/FATURAMENTO/SPP/197287_envio_de_prontuarios_spp_clean/assets/BotScreen.ico"
+  },
+  {
+   "optionDest": "name",
+   "value": "BotScreen"
+  },
+  {
+   "optionDest": "clean_build",
+   "value": false
+  },
+  {
+   "optionDest": "loglevel",
+   "value": "DEBUG"
+  },
+  {
+   "optionDest": "debug",
+   "value": "all"
+  },
+  {
+   "optionDest": "strip",
+   "value": false
+  },
+  {
+   "optionDest": "noupx",
+   "value": false
+  },
+  {
+   "optionDest": "disable_windowed_traceback",
+   "value": false
+  },
+  {
+   "optionDest": "uac_admin",
+   "value": false
+  },
+  {
+   "optionDest": "uac_uiaccess",
+   "value": false
+  },
+  {
+   "optionDest": "argv_emulation",
+   "value": false
+  },
+  {
+   "optionDest": "bootloader_ignore_signals",
+   "value": false
+  },
+  {
+   "optionDest": "datas",
+   "value": "C:/Users/flavio.pinheiro/Desktop/ROBO_SPP/envios_imatec.xlsx;."
+  },
+  {
+   "optionDest": "datas",
+   "value": "C:/Users/flavio.pinheiro/Desktop/ROBO_SPP/assets/BotScreen.ico;."
+  },
+  {
+   "optionDest": "datas",
+   "value": "C:/Users/flavio.pinheiro/Desktop/ROBO_SPP/chromedriver.exe;."
+  },
+  {
+   "optionDest": "datas",
+   "value": "C:/Users/flavio.pinheiro/Desktop/ROBO_SPP/assets/robo_notifier.png;."
+  }
+ ],
+ "nonPyinstallerOptions": {
+  "increaseRecursionLimit": true,
+  "manualArguments": ""
+ }
+}
