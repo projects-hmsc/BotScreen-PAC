@@ -14,7 +14,7 @@ def resource_path(relative_path):
         # PyInstaller creates a temp folder and stores path in _MEIPASS
         base_path = sys._MEIPASS
     except Exception:
-        base_path = os.path.abspath(v.icon_path)
+        base_path = os.path.abspath(v.icon_file)
 
     return os.path.join(base_path, relative_path)
 
@@ -25,5 +25,5 @@ def show_notifier(title, str_msg):
     notification.title = title
     notification.message = str_msg
     notification.application_name = "Bot-Screen-v1.2"
-    notification.icon =  resource_path(v.icon_path)    
+    notification.icon =  resource_path(v.icon_file)    
     notification.send()

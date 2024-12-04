@@ -1,13 +1,71 @@
-from log_file import record_log
+from auxiliares.log_file import record_log
 from  pygetwindow import *
 import win32process
+import subprocess 
 import win32gui
 #import win32con
 import pyautogui
 #import pywinauto
+import psutil
+import time
+import os
+
+
+
 pyautogui.FAILSAFE = False
 
 
+def start_bot():
+    """Inicia o bot executável se ele ainda não estiver em execução."""
+    bot_pid = is_bot_running()
+    if bot_pid:
+        print("Bot já em execução. Nenhuma ação necessária.")
+        return None  # Bot já está rodando, nada a fazer.
+    
+    bot_path = os.path.expanduser(r"C:\Aplicativos\BotScrenn\Faturamento\localiza_pac\consulta_pac_v1.0.0.exe")
+    
+    if os.path.exists(bot_path):
+        print("Iniciando o bot...")
+        os.startfile(bot_path)  # Executa o bot normalmente
+    else:
+        print("Bot não encontrado no caminho especificado.")
+
+    
+def is_bot_running():
+    """Verifica se um bot com prefixo 'consulta_pac_' já está em execução."""
+    bot_prefix = "consulta_pac_"
+    for proc in psutil.process_iter(['pid', 'name']):
+        try:
+            if proc.info['name'] and bot_prefix in proc.info['name']:
+                print(f"Bot já está em execução: {proc.info['name']} (PID {proc.info['pid']}).")
+                return proc.info['pid']
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+            pass
+    return None
+
+def stop_bot():
+    for proc in psutil.process_iter(['pid', 'name']):
+        if proc.info['name'] and "consulta_pac_" in proc.info['name']:
+            proc.terminate()  # Encerra o processo
+            print(f"Bot encerrado: {proc.info['name']} (PID {proc.info['pid']})")
+        
+        
+def start_sub_process():
+    """Inicia o bot executável se ele ainda não estiver em execução."""
+    bot_pid = is_bot_running()
+    if bot_pid:
+        print("Bot já em execução. Nenhuma ação necessária.")
+        return None  # Bot já está rodando, nada a fazer.
+
+    bot_path = os.path.expanduser(r"C:\Aplicativos\BotScrenn\Faturamento\localiza_pac\consulta_pac_v1.0.0.exe")
+    if os.path.exists(bot_path):
+        print("Iniciando o bot...")
+        return subprocess.Popen(bot_path)
+    else:
+        print("Bot não encontrado no caminho especificado.")
+        return None
+    
+    
 def get_window(title):
 
     windows = pyautogui.getWindowsWithTitle(title)
@@ -45,6 +103,21 @@ def fndPid(title):
         record_log("fndWindow", "Janela com título não encontrada", "falha")
         return False
 
+def returnHwnd(title):
+    try:                          
+        windows = pyautogui.getWindowsWithTitle(title)
+        if windows:
+            window = windows[0]
+        try:
+            window.activate()
+        except:
+            pass
+        return window._hWnd                    
+    except:
+        record_log("fndWindow", "SoulMV não encontrado", "falha")        
+        return None
+
+
 def fndWindow(title):
     for wd in hWnd:
         #print(wd)
@@ -73,6 +146,37 @@ def fndWindowdownload(title):
                 return False
     return False
 
-if (fndWindowdownload('Salvar como')):
-    pyautogui.keyDown('enter')
-    pyautogui.keyUp('enter')
+# if (fndWindowdownload('Salvar como')):
+#     pyautogui.keyDown('enter')
+#     pyautogui.keyUp('enter')
+
+
+def monitorar_aplicacao(nome_processo_web):
+    while True:
+        # Verifica se o processo está em execução
+        processos = [proc for proc in psutil.process_iter(['name']) if proc.info['name'] == nome_processo_web]
+        
+        if not processos:  # Se o processo da aplicação web não for encontrado
+            print(f"Processo '{nome_processo_web}' não encontrado. Encerrando monitoramento.")
+            os._exit(0)  # Finaliza o programa
+
+        time.sleep(5)  # Aguarda 5 segundos antes de verificar novamente
+
+def start_sub_process():
+    """Inicia o bot executável se ele ainda não estiver em execução."""
+    bot_pid = is_bot_running()
+    if bot_pid:
+        print("Bot já em execução. Nenhuma ação necessária.")
+        return None  # Bot já está rodando, nada a fazer.
+
+    bot_path = os.path.expanduser(r"C:\Aplicativos\BotScrenn\Faturamento\localiza_pac\consulta_pac_v1.0.0.exe")
+    if os.path.exists(bot_path):
+        print("Iniciando o bot...")
+        return subprocess.Popen(bot_path)
+    else:
+        print("Bot não encontrado no caminho especificado.")
+        return None
+    
+
+# if __name__ == "__main__":
+#     monitorar_aplicacao("web.exe")  # Substitua pelo nome exato do executável da aplicação web

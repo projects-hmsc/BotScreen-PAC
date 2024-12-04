@@ -1,6 +1,9 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
 import auxiliares.variaveis as v
+from selenium import webdriver
 import datetime
 import psutil
 import locale
@@ -13,21 +16,52 @@ import re
 # Obtém a data e a hora atuais
 now = datetime.datetime.now()
 
+def iniciar_driver():  
 
-# VERIFICA SE O ELEMENTO ESTÁ PRESENTE NO DOM E VÍSIVEL, MAS NÃO NECESSÁRIAMENTE REDERIZADO NA TELA
+    # Configuração do serviço com o caminho do chromedriver
+    service = Service(v.driver_file)
+    
+    # Configuração das opções do Chrome
+    chrome_options = webdriver.ChromeOptions()
+    chrome_options.add_experimental_option("debuggerAddress", "127.0.0.1:9222")
+    
+    # Inicializa o driver com o serviço configurado
+    driver = webdriver.Chrome(service=service, options=chrome_options)
+    
+    # Aguarda o elemento container
+    container = espera_elemento_presente(driver, By.CLASS_NAME, 'workspace-app-container', 2)
+    
+    # Seleciona o segundo iframe e muda o contexto
+    iframe = container.find_elements(By.TAG_NAME, "iframe")[1]  
+    driver.switch_to.frame(iframe)
+    
+    return driver
+    
+
+# Verifica se o driver ainda está conectado
+def driver_esta_conectado(driver):
+    try:
+        # Falhará se o navegador estiver desconectado
+        driver.current_url
+        return True
+    except Exception:
+        return False   
+    
+    
+# Verifica se o elemento está presente no DOM e visivel, mas não necessáriamente na tela.
 def espera_elemento_visivel(driver, by, valor, timeout):
     wait = WebDriverWait(driver, timeout)
     elemento = wait.until(EC.visibility_of_element_located((by, valor)))
     return elemento
 
-# VERIFICA SE O ELEMENTO ESTÁ PRESENTE NO DOM E VÍSIVEL
+# Verifica se o elemento está presente no DOM e visivel
 def espera_elemento_presente2(driver, by, valor, timeout):
     wait = WebDriverWait(driver, timeout)
     elemento = wait.until(EC.presence_of_element_located((by, valor)))
     return elemento
 
 # Essa propriedade verifica se um elemento está visível na página
-def espera_elemento_presente(driver, by, valor, timeout):   
+def espera_elemento_presente(driver, by, valor, timeout):     
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
@@ -35,8 +69,8 @@ def espera_elemento_presente(driver, by, valor, timeout):
             if elemento.is_displayed():
                 v.status = True
                 return elemento
-        except Exception as e:
-            pass
+        except Exception as e:            
+            iniciar_driver()            
         time.sleep(1)
     return
 
@@ -164,5 +198,4 @@ def formatMoeda2(valor):
             # Formata o número como uma string no formato de moeda
             return locale.currency(numero, grouping=True, symbol=None)
         except Exception as e:
-            print(e)
-
+            print(e)            
