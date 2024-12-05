@@ -43,13 +43,31 @@ def is_bot_running():
             pass
     return None
 
-def stop_bot():
-    for proc in psutil.process_iter(['pid', 'name']):
-        if proc.info['name'] and "consulta_pac_" in proc.info['name']:
-            proc.terminate()  # Encerra o processo
-            print(f"Bot encerrado: {proc.info['name']} (PID {proc.info['pid']})")
-        
-        
+import psutil
+
+def stop_process(process_name):
+    try:
+        for proc in psutil.process_iter(['pid', 'name', 'ppid']):
+            if proc.info['name'] and {process_name} in proc.info['name']:
+                bot_pid = proc.info['pid']
+                parent_pid = proc.info['ppid']
+
+                # Finaliza o processo do bot
+                psutil.Process(bot_pid).terminate()
+                print(f"Bot encerrado: {proc.info['name']} (PID {bot_pid})")
+
+                # Verifica e finaliza o processo do terminal (cmd.exe)
+                try:
+                    parent_process = psutil.Process(parent_pid)
+                    if parent_process.name() == "cmd.exe":
+                        parent_process.terminate()
+                        print(f"Terminal associado encerrado (PID {parent_pid}).")
+                except psutil.NoSuchProcess:
+                    print("Processo pai já finalizado.")
+    except:
+        return
+
+         
 def start_sub_process():
     """Inicia o bot executável se ele ainda não estiver em execução."""
     bot_pid = is_bot_running()

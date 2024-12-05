@@ -17,7 +17,7 @@ import re
 now = datetime.datetime.now()
 
 def iniciar_driver():  
-
+    
     # Configuração do serviço com o caminho do chromedriver
     service = Service(v.driver_file)
     

@@ -17,7 +17,6 @@ driver_file = os.path.join(app_path,'chromedriver.exe')
 stop_file = os.path.join(app_path,'stop.txt')
 
 # BASEUSER_DIR = os.path.expanduser('~')
-print(f'BASEUSER: {BASEUSER_DIR}')
 # app_path = os.path.join(BASEUSER_DIR, 'desktop\\botscreen')
 # print(f'app_path: {app_path}')
 # # file_xlsx = os.path.join(app_path,'envios_imatec.xlsx')
