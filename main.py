@@ -30,70 +30,73 @@ def monitora_campo():
     # Inicializa o driver se não estiver disponível
     if not v.driver:
         v.driver = iniciar_driver()
-     
-    while True:
-        # Verifica se deve encerrar o processo
-        if os.path.exists(v.stop_file): 
-            print("Arquivo stop.txt detectado. Finalizando a aplicação.")
-            break                
+        if not v.driver:            
+            ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZADO", 0)
+            exit()
+    
+        while True:
+            # Verifica se deve encerrar o processo
+            if os.path.exists(v.stop_file): 
+                print("Arquivo stop.txt detectado. Finalizando a aplicação.")
+                break                
+                        
+            contador +=1
+            # Verifica se o Soul MV está aberto e logado.
+            hwnd = returnHwnd('SOULMV - Cent Browser')
+            
+            if hwnd:
+                try:
+                    # v.driver = iniciar_driver() 
+                    if v.driver:
+                        print(f"Robô interagindo | Contagem: {contador}.")                                     
+                        try: 
+                            cd_atendimento = espera_elemento_presente(v.driver,By.CSS_SELECTOR,'input[id*="cdAtendimento"][name="cdAtendimento"]',1).get_dom_attribute('value')
+                        except:
+                            cd_atendimento = espera_elemento_presente(v.driver,By.ID,'inp:cdAtendimento',1).get_dom_attribute('value') 
+                                                    
+                        nm_pac_atual = v.driver.find_element(By.CSS_SELECTOR,'#regFat_dspNmPaciente > span').get_dom_attribute('title')
+                        
+                        # Verifica se o nome do paciente mudou
+                        if nm_pac_atual and nm_pac_atual != nm_pac_anterior:
+                            nm_pac_anterior = nm_pac_atual
+                            # Consulta atendimento                
+                            con_oracle =  abre_conexao_oracle()                 
+                            cursor_oracle = con_oracle.cursor()              
+                            cd_paciente = lista_atendimentos(cd_atendimento,cursor_oracle)
+                            cursor_oracle = con_oracle.cursor()
+                            # Consulta PAC                               
+                            alerta = orcamento_pac(cd_paciente,cursor_oracle)
+                            con_oracle.close()   
+                            if alerta:
+                                ctypes.windll.user32.MessageBoxW(
+                                    hwnd, f"PACIENTE: {nm_pac_atual}\nCD PACIENTE: {cd_paciente[0]}",
+                                    "Alerta de PAC", 0
+                                )
+                                #notifier.show_notifier('Atenção!', f"Paciente: {nm_pac_anterior}\nNúmero Atendimento: {cd_atendimento}") 
+                                # print(f"Núm. Atendimento: {cd_atendimento} | Paciente: {nm_pac_atual} | Cd_Paciente: {cd_paciente[0]} ")                    
+                except:
+                    print(f"Aguardando abertura do formulário de Conta Hospitalar")
+                    #v.driver = None
+                    nm_pac_anterior = ''
                     
-        contador +=1
-        # Verifica se o Soul MV está aberto e logado.
-        hwnd = returnHwnd('SOULMV - Cent Browser')
-        
-        if hwnd:
-            try:
-                v.driver = iniciar_driver() 
-                if v.driver:
-                    print(f"Robô interagindo | Contagem: {contador}.")                                     
-                    try: 
-                        cd_atendimento = espera_elemento_presente(v.driver,By.CSS_SELECTOR,'input[id*="cdAtendimento"][name="cdAtendimento"]',1).get_dom_attribute('value')
-                    except:
-                        cd_atendimento = espera_elemento_presente(v.driver,By.ID,'inp:cdAtendimento',1).get_dom_attribute('value') 
-                                                
-                    nm_pac_atual = v.driver.find_element(By.CSS_SELECTOR,'#regFat_dspNmPaciente > span').get_dom_attribute('title')
+                # Verifica se o driver está válido
+                if not v.driver:
+                    v.driver = iniciar_driver()
+                        
+                            
                     
-                    # Verifica se o nome do paciente mudou
-                    if nm_pac_atual and nm_pac_atual != nm_pac_anterior:
-                        nm_pac_anterior = nm_pac_atual
-                        # Consulta atendimento                
-                        con_oracle =  abre_conexao_oracle()                 
-                        cursor_oracle = con_oracle.cursor()              
-                        cd_paciente = lista_atendimentos(cd_atendimento,cursor_oracle)
-                        cursor_oracle = con_oracle.cursor()
-                        # Consulta PAC                               
-                        alerta = orcamento_pac(cd_paciente,cursor_oracle)
-                        con_oracle.close()   
-                        if alerta:
-                            ctypes.windll.user32.MessageBoxW(
-                                hwnd, f"PACIENTE: {nm_pac_atual}\nCD PACIENTE: {cd_paciente[0]}",
-                                "Alerta de PAC", 0
-                            )
-                            #notifier.show_notifier('Atenção!', f"Paciente: {nm_pac_anterior}\nNúmero Atendimento: {cd_atendimento}") 
-                            # print(f"Núm. Atendimento: {cd_atendimento} | Paciente: {nm_pac_atual} | Cd_Paciente: {cd_paciente[0]} ")                    
-            except:
-                print(f"Aguardando abertura do formulário de Conta Hospitalar")
-                #v.driver = None
-                nm_pac_anterior = ''
-                
-            # Verifica se o driver está válido
-            if not v.driver:
-                v.driver = iniciar_driver()
-                     
-                          
-                
-        # Verifica se o Soul MV está em execução
-        if not hwnd:                      
-            hwnd = returnHwnd('Mv - Tecnologia e Informação')  
+            # Verifica se o Soul MV está em execução
+            if not hwnd:                      
+                hwnd = returnHwnd('Mv - Tecnologia e Informação')  
+                if not hwnd:
+                    hwnd = returnHwnd('Central de Autenticação MV')
+                if not hwnd:
+                    hwnd = returnHwnd('SOULMV - Cent Browser')
+                print('Faça login no sistema!')   
             if not hwnd:
-                hwnd = returnHwnd('Central de Autenticação MV')
-            if not hwnd:
-                hwnd = returnHwnd('SOULMV - Cent Browser')
-            print('Faça login no sistema!')   
-        if not hwnd:
-            ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZADO", 0)
-            break
-        # Pausa para reduzir o consumo de CPU   
-        time.sleep(5) 
+                ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZADO", 0)
+                break
+            # Pausa para reduzir o consumo de CPU   
+            time.sleep(5) 
 
 monitora_campo()

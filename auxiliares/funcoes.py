@@ -76,12 +76,13 @@ def espera_elemento_presente(current_driver, by, valor, timeout):
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
-            elemento = current_driver.find_element(by, valor)
+            elemento = v.driver.find_element(by, valor)
             if elemento.is_displayed():
                 v.status = True
                 return elemento
         except Exception as e:            
-            v.driver = iniciar_driver()            
+            pass
+            # v.driver = iniciar_driver()            
         time.sleep(1)
     return
 
