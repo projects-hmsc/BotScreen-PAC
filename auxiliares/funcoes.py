@@ -18,36 +18,16 @@ now = datetime.datetime.now()
 
 def iniciar_driver():
     try:
-        # Verifica se o driver atual ainda é válido
-        if v.driver:
-            try:
-                v.driver.title  # Verifica se o driver está funcional
-                return v.driver  # Reutiliza o driver
-            except:
-                print("Driver desconectado. Criando um novo...")
-
-        # Configuração do serviço com o caminho do chromedriver
-        service = Service(v.driver_file)
-            
-        # Configuração das opções do Chrome
-        chrome_options = webdriver.ChromeOptions()
-        chrome_options.add_experimental_option("debuggerAddress", "127.0.0.1:9222")
-        
-        # Inicializa o driver com o serviço configurado
-        v.driver = webdriver.Chrome(service=service, options=chrome_options)
-        
-        # Aguarda o elemento container
-        container = espera_elemento_presente(v.driver, By.CLASS_NAME, 'workspace-app-container', 2)
-        
-        # Seleciona o segundo iframe e muda o contexto
-        iframe = container.find_elements(By.TAG_NAME, "iframe")[1]  
-        v.driver.switch_to.frame(iframe)
-        
-        return v.driver
-    except:
-       return v.driver
-
-    
+        driver = v.get_driver()
+        # Verifica se o driver atual ainda é válido        
+        driver.title  # Verifica se o driver está funcional
+        return driver  # Reutiliza o driver
+    except Exception as e:
+        print(f"Erro na criação do driver: {e}. Recriando...")
+        # Força a criação do driver
+        v._driver_instance = None
+        return v.get_driver()
+           
 
 # Verifica se o driver ainda está conectado
 def driver_esta_conectado(driver):
@@ -72,11 +52,11 @@ def espera_elemento_presente2(driver, by, valor, timeout):
     return elemento
 
 # Essa propriedade verifica se um elemento está visível na página
-def espera_elemento_presente(current_driver, by, valor, timeout):     
+def espera_elemento_presente(driver, by, valor, timeout):     
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
-            elemento = v.driver.find_element(by, valor)
+            elemento = driver.find_element(by, valor)
             if elemento.is_displayed():
                 v.status = True
                 return elemento

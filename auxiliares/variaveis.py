@@ -1,5 +1,8 @@
+
 import os
 import getpass
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
 
 list_param = {}
 status = False
@@ -16,6 +19,28 @@ icon_file = os.path.join(app_path,'assets','robo_notifier.png')
 driver_file = os.path.join(app_path,'chromedriver.exe')
 stop_file = os.path.join(app_path,'stop.txt')
 driver = None
+
+# Função singleton para o driver
+_driver_instance = None
+
+def get_driver():
+    global _driver_instance
+    if _driver_instance:
+        # Desconecta
+        _driver_instance.quit()
+        _driver_instance = None
+    try:
+        # Configuração do serviço e opções
+        service = Service(driver_file)
+        chrome_options = webdriver.ChromeOptions()
+        chrome_options.add_experimental_option("debuggerAddress", "127.0.0.1:9222")
+        # Inicializa o driver
+        _driver_instance = webdriver.Chrome(service=service, options=chrome_options)
+        return _driver_instance
+    except:
+        return _driver_instance
+
+
 
 # BASEUSER_DIR = os.path.expanduser('~')
 # app_path = os.path.join(BASEUSER_DIR, 'desktop\\botscreen')
