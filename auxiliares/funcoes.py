@@ -15,10 +15,8 @@ import re
 
 # Obtém a data e a hora atuais
 now = datetime.datetime.now()
-current_driver = None
 
-def iniciar_driver(driver): 
-
+def iniciar_driver(driver=None): 
     # Verifica se o driver atual ainda é válido
     if driver:
         try:

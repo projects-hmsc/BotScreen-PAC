@@ -26,9 +26,9 @@ def monitora_campo():
     
     # Verfica se existe alguma instância do Bot e finaliza.
     process_name = 'consulta_pac_'
-    stop_process(process_name)      
-    driver = None
-    
+    stop_process(process_name)
+    driver = None     
+     
     while True:
         # Verifica se deve encerrar o processo
         if os.path.exists(v.stop_file): 
@@ -41,11 +41,13 @@ def monitora_campo():
         
         if hwnd:
             try:
+                if not driver:
+                    driver = iniciar_driver()
                 try:
                     driver.current_url
-                except:                    
-                    driver = None
-                    driver = iniciar_driver()                    
+                except:  
+                    driver = iniciar_driver() 
+                                       
                 if driver:
                     print(f"Robô interagindo | Contagem: {contador}.")                     
                     try: 
@@ -74,7 +76,7 @@ def monitora_campo():
                             #notifier.show_notifier('Atenção!', f"Paciente: {nm_pac_anterior}\nNúmero Atendimento: {cd_atendimento}") 
                             # print(f"Núm. Atendimento: {cd_atendimento} | Paciente: {nm_pac_atual} | Cd_Paciente: {cd_paciente[0]} ")                    
             except:
-                print(f"Aguardando abertura do formulário de Conta Hospitalar")                
+                print(f"Aguardando abertura do formulário de Conta Hospitalar")
                 driver = None
                 nm_pac_anterior = ''
             # Pausa para reduzir o consumo de CPU            
@@ -92,8 +94,6 @@ def monitora_campo():
         if not hwnd:
             ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZADO", 0)
             break
+        
 
 monitora_campo()
-
-
-
