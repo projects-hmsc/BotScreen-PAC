@@ -27,7 +27,8 @@ def monitora_campo():
     # Verfica se existe alguma instância do Bot e finaliza.
     process_name = 'consulta_pac_'
     stop_process(process_name)      
-     
+    driver = None
+    
     while True:
         # Verifica se deve encerrar o processo
         if os.path.exists(v.stop_file): 
@@ -41,17 +42,18 @@ def monitora_campo():
         if hwnd:
             try:
                 try:
-                    current_driver.current_url
-                except:  
-                    current_driver = iniciar_driver()                    
-                if current_driver:
+                    driver.current_url
+                except:                    
+                    driver = None
+                    driver = iniciar_driver()                    
+                if driver:
                     print(f"Robô interagindo | Contagem: {contador}.")                     
                     try: 
-                        cd_atendimento = espera_elemento_presente(current_driver,By.CSS_SELECTOR,'input[id*="cdAtendimento"][name="cdAtendimento"]',1).get_dom_attribute('value')
+                        cd_atendimento = espera_elemento_presente(driver,By.CSS_SELECTOR,'input[id*="cdAtendimento"][name="cdAtendimento"]',1).get_dom_attribute('value')
                     except:
-                        cd_atendimento = espera_elemento_presente(current_driver,By.ID,'inp:cdAtendimento',1).get_dom_attribute('value') 
+                        cd_atendimento = espera_elemento_presente(driver,By.ID,'inp:cdAtendimento',1).get_dom_attribute('value') 
                                                 
-                    nm_pac_atual = current_driver.find_element(By.CSS_SELECTOR,'#regFat_dspNmPaciente > span').get_dom_attribute('title')
+                    nm_pac_atual = driver.find_element(By.CSS_SELECTOR,'#regFat_dspNmPaciente > span').get_dom_attribute('title')
                     
                     # Verifica se o nome do paciente mudou
                     if nm_pac_atual and nm_pac_atual != nm_pac_anterior:
@@ -73,7 +75,8 @@ def monitora_campo():
                             # print(f"Núm. Atendimento: {cd_atendimento} | Paciente: {nm_pac_atual} | Cd_Paciente: {cd_paciente[0]} ")                    
             except:
                 print(f"Aguardando abertura do formulário de Conta Hospitalar")                
-
+                driver = None
+                nm_pac_anterior = ''
             # Pausa para reduzir o consumo de CPU            
             time.sleep(5)                
                 

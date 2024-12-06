@@ -17,35 +17,34 @@ import re
 now = datetime.datetime.now()
 current_driver = None
 
-def iniciar_driver():  
-    global current_driver
+def iniciar_driver(driver): 
 
     # Verifica se o driver atual ainda é válido
-    if current_driver:
+    if driver:
         try:
-            current_driver.title  # Verifica se o driver está funcional
-            return current_driver  # Reutiliza o driver
+            driver.title  # Verifica se o driver está funcional
+            return driver  # Reutiliza o driver
         except:
             print("Driver desconectado. Criando um novo...")
 
     # Configuração do serviço com o caminho do chromedriver
     service = Service(v.driver_file)
-    
+        
     # Configuração das opções do Chrome
     chrome_options = webdriver.ChromeOptions()
     chrome_options.add_experimental_option("debuggerAddress", "127.0.0.1:9222")
     
     # Inicializa o driver com o serviço configurado
-    current_driver = webdriver.Chrome(service=service, options=chrome_options)
+    driver = webdriver.Chrome(service=service, options=chrome_options)
     
     # Aguarda o elemento container
-    container = espera_elemento_presente(current_driver, By.CLASS_NAME, 'workspace-app-container', 2)
+    container = espera_elemento_presente(driver, By.CLASS_NAME, 'workspace-app-container', 2)
     
     # Seleciona o segundo iframe e muda o contexto
     iframe = container.find_elements(By.TAG_NAME, "iframe")[1]  
-    current_driver.switch_to.frame(iframe)
+    driver.switch_to.frame(iframe)
     
-    return current_driver
+    return driver
 
     
 
@@ -72,7 +71,7 @@ def espera_elemento_presente2(driver, by, valor, timeout):
     return elemento
 
 # Essa propriedade verifica se um elemento está visível na página
-def espera_elemento_presente(driver, by, valor, timeout):     
+def espera_elemento_presente(current_driver, by, valor, timeout):     
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
