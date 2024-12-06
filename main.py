@@ -12,7 +12,7 @@ import os
 chrome_options = None
 container = None
 iframe = None
-driver = None
+
 
 def monitora_campo():    
     nm_pac_anterior = None  
@@ -27,7 +27,9 @@ def monitora_campo():
     # Verfica se existe alguma instância do Bot e finaliza.
     process_name = 'consulta_pac_'
     stop_process(process_name)
-    driver = None     
+    # Inicializa o driver se não estiver disponível
+    if not v.driver:
+        v.driver = iniciar_driver()
      
     while True:
         # Verifica se deve encerrar o processo
@@ -41,21 +43,15 @@ def monitora_campo():
         
         if hwnd:
             try:
-                if not driver:
-                    driver = iniciar_driver()
-                try:
-                    driver.current_url
-                except:  
-                    driver = iniciar_driver() 
-                                       
-                if driver:
-                    print(f"Robô interagindo | Contagem: {contador}.")                     
+                v.driver = iniciar_driver() 
+                if v.driver:
+                    print(f"Robô interagindo | Contagem: {contador}.")                                     
                     try: 
-                        cd_atendimento = espera_elemento_presente(driver,By.CSS_SELECTOR,'input[id*="cdAtendimento"][name="cdAtendimento"]',1).get_dom_attribute('value')
+                        cd_atendimento = espera_elemento_presente(v.driver,By.CSS_SELECTOR,'input[id*="cdAtendimento"][name="cdAtendimento"]',1).get_dom_attribute('value')
                     except:
-                        cd_atendimento = espera_elemento_presente(driver,By.ID,'inp:cdAtendimento',1).get_dom_attribute('value') 
+                        cd_atendimento = espera_elemento_presente(v.driver,By.ID,'inp:cdAtendimento',1).get_dom_attribute('value') 
                                                 
-                    nm_pac_atual = driver.find_element(By.CSS_SELECTOR,'#regFat_dspNmPaciente > span').get_dom_attribute('title')
+                    nm_pac_atual = v.driver.find_element(By.CSS_SELECTOR,'#regFat_dspNmPaciente > span').get_dom_attribute('title')
                     
                     # Verifica se o nome do paciente mudou
                     if nm_pac_atual and nm_pac_atual != nm_pac_anterior:
@@ -77,14 +73,17 @@ def monitora_campo():
                             # print(f"Núm. Atendimento: {cd_atendimento} | Paciente: {nm_pac_atual} | Cd_Paciente: {cd_paciente[0]} ")                    
             except:
                 print(f"Aguardando abertura do formulário de Conta Hospitalar")
-                driver = None
+                #v.driver = None
                 nm_pac_anterior = ''
-            # Pausa para reduzir o consumo de CPU            
-            time.sleep(5)                
+                
+            # Verifica se o driver está válido
+            if not v.driver:
+                v.driver = iniciar_driver()
+                     
+                          
                 
         # Verifica se o Soul MV está em execução
-        if not hwnd:
-            time.sleep(5)             
+        if not hwnd:                      
             hwnd = returnHwnd('Mv - Tecnologia e Informação')  
             if not hwnd:
                 hwnd = returnHwnd('Central de Autenticação MV')
@@ -94,6 +93,7 @@ def monitora_campo():
         if not hwnd:
             ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZADO", 0)
             break
-        
+        # Pausa para reduzir o consumo de CPU   
+        time.sleep(5) 
 
 monitora_campo()

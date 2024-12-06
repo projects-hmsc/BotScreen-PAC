@@ -16,33 +16,36 @@ import re
 # Obtém a data e a hora atuais
 now = datetime.datetime.now()
 
-def iniciar_driver(driver=None): 
-    # Verifica se o driver atual ainda é válido
-    if driver:
-        try:
-            driver.title  # Verifica se o driver está funcional
-            return driver  # Reutiliza o driver
-        except:
-            print("Driver desconectado. Criando um novo...")
+def iniciar_driver():
+    try:
+        # Verifica se o driver atual ainda é válido
+        if v.driver:
+            try:
+                v.driver.title  # Verifica se o driver está funcional
+                return v.driver  # Reutiliza o driver
+            except:
+                print("Driver desconectado. Criando um novo...")
 
-    # Configuração do serviço com o caminho do chromedriver
-    service = Service(v.driver_file)
+        # Configuração do serviço com o caminho do chromedriver
+        service = Service(v.driver_file)
+            
+        # Configuração das opções do Chrome
+        chrome_options = webdriver.ChromeOptions()
+        chrome_options.add_experimental_option("debuggerAddress", "127.0.0.1:9222")
         
-    # Configuração das opções do Chrome
-    chrome_options = webdriver.ChromeOptions()
-    chrome_options.add_experimental_option("debuggerAddress", "127.0.0.1:9222")
-    
-    # Inicializa o driver com o serviço configurado
-    driver = webdriver.Chrome(service=service, options=chrome_options)
-    
-    # Aguarda o elemento container
-    container = espera_elemento_presente(driver, By.CLASS_NAME, 'workspace-app-container', 2)
-    
-    # Seleciona o segundo iframe e muda o contexto
-    iframe = container.find_elements(By.TAG_NAME, "iframe")[1]  
-    driver.switch_to.frame(iframe)
-    
-    return driver
+        # Inicializa o driver com o serviço configurado
+        v.driver = webdriver.Chrome(service=service, options=chrome_options)
+        
+        # Aguarda o elemento container
+        container = espera_elemento_presente(v.driver, By.CLASS_NAME, 'workspace-app-container', 2)
+        
+        # Seleciona o segundo iframe e muda o contexto
+        iframe = container.find_elements(By.TAG_NAME, "iframe")[1]  
+        v.driver.switch_to.frame(iframe)
+        
+        return v.driver
+    except:
+       return v.driver
 
     
 
@@ -78,7 +81,7 @@ def espera_elemento_presente(current_driver, by, valor, timeout):
                 v.status = True
                 return elemento
         except Exception as e:            
-            iniciar_driver()            
+            v.driver = iniciar_driver()            
         time.sleep(1)
     return
 
