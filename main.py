@@ -48,7 +48,7 @@ def monitora_campo():
             
             if hwnd:
                 try:                    
-                    print(f"Robô interagindo | Contagem: {contador}.") 
+                    print(f"Robô em execução | Contagem: {contador}.") 
                     # Força inicialização do driver
                     driver = v.get_driver()
                     # Aguarda o elemento container
@@ -82,8 +82,7 @@ def monitora_campo():
                             #notifier.show_notifier('Atenção!', f"Paciente: {nm_pac_anterior}\nNúmero Atendimento: {cd_atendimento}") 
                             # print(f"Núm. Atendimento: {cd_atendimento} | Paciente: {nm_pac_atual} | Cd_Paciente: {cd_paciente[0]} ")                    
                 except:
-                    print(f"Aguardando abertura do formulário de Conta Hospitalar")
-                    #v.driver = None
+                    print(f"Aguardando abertura do formulário de Conta Hospitalar")                    
                     nm_pac_anterior = '' 
                     driver = v.get_driver()
                     
@@ -96,10 +95,10 @@ def monitora_campo():
                     hwnd = returnHwnd('SOULMV - Cent Browser')
                 print('Faça login no sistema!')   
             if not hwnd:
-                ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZADO", 0)
+                ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
                 break
             # Pausa para reduzir o consumo de CPU   
-            time.sleep(5) 
-    ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZADO", 0)
+            time.sleep(2) 
+    ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
 
 monitora_campo()
