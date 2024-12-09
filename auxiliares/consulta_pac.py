@@ -21,7 +21,7 @@ def orcamento_pac(cd_paciente, cursor):
         SELECT COUNT(*)
         FROM DBAMV.VDIC_HMSC_ORCAMENTO_PAC V
         WHERE V.CD_PAC_LOCALIZADO IN ({placeholders})
-        AND V.DT_REFERENCIA BETWEEN TRUNC(ADD_MONTHS(TRUNC(SYSDATE), -6), 'MM') 
+        AND V.DT_REFERENCIA BETWEEN TRUNC(ADD_MONTHS(TRUNC(SYSDATE), -2), 'MM') 
                               AND TRUNC(SYSDATE)
     '''
     
