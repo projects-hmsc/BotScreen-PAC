@@ -50,9 +50,9 @@ def monitora_campo():
                 try:                    
                     print(f"Robô em execução | Contagem: {contador}.") 
                     # Força inicialização do driver
-                    driver = v.get_driver()
-                    # Aguarda o elemento container
-                    container = espera_elemento_presente(driver, By.CLASS_NAME, 'workspace-app-container', 2)
+                    driver.switch_to.default_content()
+                    # Aguarda o elemento container                    
+                    container = espera_elemento_presente(driver, By.CLASS_NAME, 'workspace-app-container', 1)
                     # Seleciona o segundo iframe e muda o contexto
                     iframe = container.find_elements(By.TAG_NAME, "iframe")[1]
                     driver.switch_to.frame(iframe)                                                            
@@ -84,7 +84,6 @@ def monitora_campo():
                 except:
                     print(f"Aguardando abertura do formulário de Conta Hospitalar")                    
                     nm_pac_anterior = '' 
-                    driver = v.get_driver()
                     
             # Verifica se o Soul MV está em execução
             if not hwnd:                      

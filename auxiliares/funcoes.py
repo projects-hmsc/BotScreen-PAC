@@ -1,9 +1,9 @@
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.chrome.service import Service
+#from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 import auxiliares.variaveis as v
-from selenium import webdriver
+#from selenium import webdriver
 import datetime
 import psutil
 import locale
@@ -15,6 +15,30 @@ import re
 
 # Obtém a data e a hora atuais
 now = datetime.datetime.now()
+
+
+# Função para obter cookies do navegador
+import pickle
+
+def salvar_cookies(driver, caminho_arquivo):
+    # Obter cookies do navegador
+    cookies = driver.get_cookies()
+    
+    # Salvar em um arquivo
+    with open(caminho_arquivo, 'wb') as file:
+        pickle.dump(cookies, file)
+
+
+def carregar_cookies(driver, caminho_arquivo):
+    # Carregar cookies de um arquivo
+    with open(caminho_arquivo, 'rb') as file:
+        cookies = pickle.load(file)
+        # Descomentar para visualizar o conteúdo
+        # print(cookies)
+        # Adicionar cookies ao navegador
+        for cookie in cookies:
+            driver.add_cookie(cookie)
+
 
 def iniciar_driver():
     try:
@@ -191,3 +215,5 @@ def formatMoeda2(valor):
             return locale.currency(numero, grouping=True, symbol=None)
         except Exception as e:
             print(e)            
+
+
