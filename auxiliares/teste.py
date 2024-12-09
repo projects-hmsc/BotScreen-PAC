@@ -21,7 +21,7 @@ def start_bot():
         print("Bot já em execução. Nenhuma ação necessária.")
         return None  # Bot já está rodando, nada a fazer.
 
-    bot_path = os.path.expanduser(r"C:\Aplicativos\BotScrenn\Faturamento\localiza_pac\consulta_pac_v1.0.0.exe")
+    bot_path = os.path.expanduser(r"C:\Aplicativos\BotScreen\Faturamento\localiza_pac\consulta_pac_v1.0.0.exe")
     if os.path.exists(bot_path):
         print("Iniciando o bot...")
         return subprocess.Popen(bot_path)

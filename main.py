@@ -1,5 +1,5 @@
 from selenium.webdriver.common.by import By
-from auxiliares.funcoes import espera_elemento_presente,iniciar_driver
+from auxiliares.funcoes import espera_elemento_presente
 from auxiliares.conexao import abre_conexao_oracle
 from auxiliares.consulta_pac import lista_atendimentos,orcamento_pac
 from auxiliares.find_window import returnHwnd,stop_process
@@ -33,7 +33,7 @@ def monitora_campo():
 
     if driver:        
         if not driver:            
-            ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZADO", 0)
+            ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
             exit()
     
         while True:
@@ -98,7 +98,7 @@ def monitora_campo():
                 ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
                 break
             # Pausa para reduzir o consumo de CPU   
-            time.sleep(2) 
+            time.sleep(1) 
     ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
 
 monitora_campo()
