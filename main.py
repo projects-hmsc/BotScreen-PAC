@@ -97,7 +97,6 @@ def monitora_campo():
                 ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
                 break
             # Pausa para reduzir o consumo de CPU   
-            time.sleep(1) 
-    ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
+            time.sleep(1)     
 
 monitora_campo()
