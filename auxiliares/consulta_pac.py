@@ -18,11 +18,11 @@ def orcamento_pac(cd_paciente, cursor):
     placeholders = ', '.join([f':p{n}' for n in range(len(cd_paciente))])
     
     sql = f''' 
-        SELECT COUNT(*)
+        SELECT DISTINCT(V.NM_PACIENTE)
         FROM DBAMV.VDIC_HMSC_ORCAMENTO_PAC V
         WHERE V.CD_PAC_LOCALIZADO IN ({placeholders})
-        AND V.DT_REFERENCIA BETWEEN TRUNC(ADD_MONTHS(TRUNC(SYSDATE), -2), 'MM') 
-                              AND TRUNC(SYSDATE)
+        AND V.DT_REFERENCIA BETWEEN TRUNC(ADD_MONTHS(TRUNC(SYSDATE), -6), 'MM') 
+        AND TRUNC(SYSDATE)
     '''
     
     # Construção de parâmetros vinculados ao placeholders
