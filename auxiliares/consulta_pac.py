@@ -1,6 +1,6 @@
 def lista_atendimentos(atendimento, cursor):
     if not atendimento:
-      return          
+      return None         
    
     sql = f'''      
       SELECT at.cd_paciente FROM atendime AT WHERE  at.cd_atendimento = :atendimento AND at.cd_convenio IN(47,54)      

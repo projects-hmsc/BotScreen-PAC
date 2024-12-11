@@ -65,10 +65,12 @@ def monitora_campo():
                     
                     # Verifica se o nome do paciente mudou
                     if nm_pac_atual and nm_pac_atual != nm_pac_anterior:
-                        nm_pac_anterior = nm_pac_atual
-                        # Consulta atendimento                
-                        con_oracle =  abre_conexao_oracle()                 
-                        cursor_oracle = con_oracle.cursor()              
+                        nm_pac_anterior = nm_pac_atual                                     
+                        con_oracle =  abre_conexao_oracle()
+                        if not con_oracle:
+                            break                
+                        
+                        cursor_oracle = con_oracle.cursor()                                    
                         cd_paciente = lista_atendimentos(cd_atendimento,cursor_oracle)
                         cursor_oracle = con_oracle.cursor()
                         # Consulta PAC                               

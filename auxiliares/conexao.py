@@ -8,11 +8,11 @@ from auxiliares.notifier import show_notifier
 def abre_conexao_oracle():
     try:
         con_oracle = cx_Oracle.connect(user="dbadev", password="dbadev#prod",dsn="172.16.1.11/HMSCDB")
-    except cx_Oracle.connector.Error as error:
+    except Exception as error:
         print(f"Ocorreu um erro ao executar a instrução SQL: {error}")
         record_log("bot(action)", "erro ao conectar no banco oracle", "falha")
-        show_notifier('Ops!', 'Erro de conexão Oracle.')
-        return
+        show_notifier('Ops!', 'Não foi possível conectar no banco, verifique a versão Oracle Client!')
+        return None
     return con_oracle
 
 
