@@ -61,7 +61,7 @@ def monitora_campo():
                     except:
                         cd_atendimento = espera_elemento_presente(driver,By.ID,'inp:cdAtendimento',1).get_dom_attribute('value') 
                                                 
-                    nm_pac_atual = driver.find_element(By.CSS_SELECTOR,'#regFat_dspNmPaciente > span').get_dom_attribute('title')
+                    nm_pac_atual = driver.find_element(By.CSS_SELECTOR,'#regFat_dspNmPaciente span').get_dom_attribute('title')
                     
                     # Verifica se o nome do paciente mudou
                     if nm_pac_atual and nm_pac_atual != nm_pac_anterior:
