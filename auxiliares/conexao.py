@@ -1,13 +1,18 @@
-#from auxiliares.conexao import cx_Oracle
+import os
 import cx_Oracle
 #import mysql.connector
+from dotenv import load_dotenv
 from auxiliares.log_file import record_log
 from auxiliares.notifier import show_notifier
 
 
 def abre_conexao_oracle():
     try:
-        con_oracle = cx_Oracle.connect(user="dbadev", password="dbadev#prod",dsn="172.16.1.11/HMSCDB")
+        con_oracle = cx_Oracle.connect(
+            user=os.getenv('ORACLE_USER'),
+            password=os.getenv('ORACLE_PASSWORD'),
+            dsn=os.getenv('ORACLE_DSN')
+        )
     except Exception as error:
         print(f"Ocorreu um erro ao executar a instrução SQL: {error}")
         record_log("bot(action)", "erro ao conectar no banco oracle", "falha")

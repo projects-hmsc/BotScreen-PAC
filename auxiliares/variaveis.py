@@ -32,10 +32,19 @@ def get_driver():
     try:
         # Configuração do serviço e opções
         service = Service(driver_file)
+        service.starup_timeout = 5
         chrome_options = webdriver.ChromeOptions()
         chrome_options.add_experimental_option("debuggerAddress", "127.0.0.1:9222")
+        # Adições de teste para testar se melhora performance de resposta na conexão
+        chrome_options.add_argument("--headless")  # Executar sem interface gráfica
+        chrome_options.add_argument("--disable-gpu")  # Desativar GPU
+        chrome_options.add_argument("--no-sandbox")  # Necessário para certos sistemas Linux
+        chrome_options.add_argument("--disable-dev-shm-usage")  # Para sistemas com pouca memória compartilhada
+        chrome_options.add_argument("--disable-extensions")  # Desativar extensões
+        chrome_options.add_argument("--disable-popup-blocking")  # Desativar bloqueador de pop-ups        
+        # Fim
         # Inicializa o driver
-        _driver_instance = webdriver.Chrome(service=service, options=chrome_options)
+        _driver_instance = webdriver.Chrome(service=service, options=chrome_options,)
         return _driver_instance
     except:
         return _driver_instance

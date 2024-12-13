@@ -1,0 +1,53 @@
+﻿SELECT at.cd_paciente, at.cd_convenio FROM atendime AT WHERE  at.cd_atendimento IN('14317517') --AND at.cd_convenio  IN(47,54)
+
+/*SELECT cd_paciente FROM atendime AT
+WHERE 1=1
+AND cd_atendimento = '14317517'
+AND at.cd_convenio IN(47,54)
+
+
+SELECT * FROM convenio
+
+SELECT pc.nr FROM paciente pc
+WHERE cd_paciente = '3126567'*\
+
+SELECT COUNT(*)\*V.TP,
+       V.DS_CONTATO,
+       V.CD_PAC_LOCALIZADO,
+       V.LINHA_BENNER,
+       V.CD_PAC_DIGITADO,
+       V.NM_PACIENTE,
+       V.CD_ORCAMENTO,
+       V.CD_CONVENIO,
+       V.NM_CONVENIO,
+       V.CD_CON_PLA,
+       V.DS_CON_PLA,
+       V.DS_TIP_ACOM,
+       V.USUARIO,
+       V.DOCUMENTODIGITADO,
+       V.DATAREALIZACAO DATAREALIZACAO,
+       V.PARCELA,
+       V.VALORTOTAL,
+       V.RECEBIDOS,
+       TO_CHAR(V.DT_REFERENCIA,'DD/MM/RRRR') DT_REFERENCIA,
+       V.TP_ATENDIMENTO,
+       V.CD_TIP_ACOM,
+       V.DS_ESPECIFICACAO,
+       V.CD_USUARIO,
+       V.CD_PACIENTE,
+       V.CD_PRO_FAT,
+       V.DS_PRO_FAT,
+       V.QTDE,
+       V.VL_PRO_FAT,
+       V.VL_PORTE,
+       V.DS_PAPEL,
+       V.ORCAMENTO_CANCELADO,
+       TO_CHAR(TO_DATE('01/01/' || EXTRACT(YEAR FROM SYSDATE),'DD/MM/RRRR')), 
+       TO_CHAR(TO_DATE(SYSDATE,'DD/MM/RRRR')) *\
+FROM DBAMV.VDIC_HMSC_ORCAMENTO_PAC V
+
+WHERE V.CD_PAC_LOCALIZADO = '3126567'
+  ---AND V.CD_ORCAMENTO = NVL('{V_ORCAMENTO}', V.CD_ORCAMENTO)
+  ---AND V.DT_REFERENCIA BETWEEN TO_DATE('01/01/2024','DD/MM/RRRR') AND TO_DATE('27/11/2024','DD/MM/RRRR')
+  AND V.DT_REFERENCIA BETWEEN TRUNC(ADD_MONTHS(SYSDATE, -6), 'MM') 
+                          AND TO_DATE('27/11/2024', 'DD/MM/YYYY');*/
