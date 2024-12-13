@@ -89,16 +89,19 @@ def monitora_campo():
                     
             # Verifica se o Soul MV está em execução
             if not hwnd:                      
-                hwnd = returnHwnd('Mv - Tecnologia e Informação')  
+                hwnd = returnHwnd('Mv - Tecnologia e Informação')                 
                 if not hwnd:
-                    hwnd = returnHwnd('Central de Autenticação MV')
+                    hwnd = returnHwnd('Central de Autenticação MV')                    
                 if not hwnd:
                     hwnd = returnHwnd('SOULMV - Cent Browser')
-                print('Faça login no sistema!')   
-            if not hwnd:
-                ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
-                break
-            # Pausa para reduzir o consumo de CPU   
+                print('Faça login no sistema!')
+            # Inicializa o driver se não estiver disponível
+            driver = v.get_driver()
+            if not driver:  
+                if not hwnd:
+                    ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
+                    quit()
+                # Pausa para reduzir o consumo de CPU   
             time.sleep(1)     
 
 monitora_campo()

@@ -1,5 +1,5 @@
 from auxiliares.log_file import record_log
-from  pygetwindow import *
+import  pygetwindow as gw
 import win32process
 import subprocess 
 import win32gui
@@ -13,7 +13,7 @@ import os
 
 
 pyautogui.FAILSAFE = False
-
+hWnd = gw.getAllTitles()
 
 def start_bot():
     """Inicia o bot executável se ele ainda não estiver em execução."""
@@ -95,12 +95,28 @@ def get_window(title):
         print("Nenhuma janela encontrada.")
 
 
-
 # Obtém Títulos e Handles das janelas
-#hWnd = gw.getAllWindows()
-hWnd = getAllTitles()
-#title = gw.getAllTitles()
-#title = gw.getAllTitles().__contains__('Sistema Benner-Saúde')
+def get_first_window_handle(driver,title_fragment=""):
+    """
+    Obtém o handle da primeira janela correspondente ao título ou navegador.
+    :param title_fragment: Fragmento do título da janela para busca.
+    :return: Handle da janela ou None.
+    """
+    #hWnd = gw.getAllWindows()
+    #hWnd = gw.getAllTitles()
+    #title = gw.getAllTitles()
+    #title = gw.getAllTitles().__contains__('Sistema Benner-Saúde')
+    try:
+        title = gw.getAllTitles().__contains__(title_fragment)
+        handles = driver.window_handles
+        #driver.switch_to_window(handles[0])
+        current_title = handles[0]
+        print(type(current_title))        
+        print(dir(handles))
+        print(current_title.title())
+        return current_title
+    except:
+        return False
 
 
 def fndPid(title):
@@ -126,8 +142,10 @@ def returnHwnd(title):
         windows = pyautogui.getWindowsWithTitle(title)
         if windows:
             window = windows[0]
+            return window._hWnd
         try:
             window.activate()
+            return
         except:
             pass
         return window._hWnd                    
