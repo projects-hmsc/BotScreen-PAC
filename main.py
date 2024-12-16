@@ -96,7 +96,7 @@ def monitora_campo():
                 if not hwnd:
                     hwnd = returnHwnd('SOULMV - Cent Browser')
                 if not hwnd:  
-                    print('Faça login no sistema!')
+                    print(f"Aguardando abertura do formulário de Conta Hospitalar")  
                 
             # Inicializa o driver se não estiver disponível
             driver = v.get_driver()
