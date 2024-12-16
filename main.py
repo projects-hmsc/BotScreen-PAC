@@ -4,6 +4,7 @@ from auxiliares.conexao import abre_conexao_oracle
 from auxiliares.consulta_pac import lista_atendimentos,orcamento_pac
 from auxiliares.find_window import returnHwnd,stop_process
 import auxiliares.variaveis as v
+from auxiliares.log_file import record_log
 import ctypes
 import time
 import os
@@ -94,7 +95,9 @@ def monitora_campo():
                     hwnd = returnHwnd('Central de Autenticação MV')                    
                 if not hwnd:
                     hwnd = returnHwnd('SOULMV - Cent Browser')
-                print('Faça login no sistema!')
+                if not hwnd:  
+                    print('Faça login no sistema!')
+                
             # Inicializa o driver se não estiver disponível
             driver = v.get_driver()
             if not driver:  

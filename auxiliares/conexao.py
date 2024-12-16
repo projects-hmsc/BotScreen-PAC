@@ -6,6 +6,8 @@ from auxiliares.log_file import record_log
 from auxiliares.notifier import show_notifier
 
 
+load_dotenv()
+print(load_dotenv)
 def abre_conexao_oracle():
     try:
         con_oracle = cx_Oracle.connect(

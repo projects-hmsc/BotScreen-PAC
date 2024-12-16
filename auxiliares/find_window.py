@@ -149,8 +149,7 @@ def returnHwnd(title):
         except:
             pass
         return window._hWnd                    
-    except:
-        record_log("fndWindow", "SoulMV não encontrado", "falha")        
+    except:               
         return None
 
 

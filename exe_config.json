@@ -38,6 +38,10 @@
    "value": false
   },
   {
+   "optionDest": "version_file",
+   "value": "C:/Users/flavio.pinheiro/PycharmProjects/botscreen/FATURAMENTO/FATURAMENTO/CONSULTA_ORCAMENTO_PAC/version_info.txt"
+  },
+  {
    "optionDest": "uac_admin",
    "value": false
   },
@@ -64,6 +68,10 @@
   {
    "optionDest": "datas",
    "value": "C:/Users/flavio.pinheiro/PycharmProjects/botscreen/FATURAMENTO/FATURAMENTO/CONSULTA_ORCAMENTO_PAC/auxiliares/variaveis.py;."
+  },
+  {
+   "optionDest": "datas",
+   "value": "C:/Users/flavio.pinheiro/PycharmProjects/botscreen/FATURAMENTO/FATURAMENTO/CONSULTA_ORCAMENTO_PAC/.env;."
   }
  ],
  "nonPyinstallerOptions": {
