@@ -7,6 +7,7 @@ import auxiliares.variaveis as v
 from auxiliares.log_file import record_log
 import ctypes
 import time
+import sys
 import os
 
 
@@ -35,7 +36,7 @@ def monitora_campo():
     
     if not hwnd:
         print('Sistema Soum MV parece não estar em execução!')
-        quit()
+        sys.exit()
         
     # Verfica se existe alguma instância do Bot e finaliza.
     process_name = 'consulta_pac_'
@@ -48,7 +49,7 @@ def monitora_campo():
     if driver:        
         if not driver:            
             ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
-            exit()
+            sys.exit()
                
         while True:
             # Verifica se deve encerrar o processo
@@ -80,7 +81,7 @@ def monitora_campo():
                         driver.switch_to.default_content()
                     except:
                         ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
-                        quit()
+                        sys.exit()
                         # Verifica se o form está aberto                               
                     aba = espera_elemento_presente(driver,By.CSS_SELECTOR,'.workspace-topapp-container > ul > li a[title="Conta Hospitalar (Std)"]',1)                                                                           
                     if not aba:
@@ -146,14 +147,14 @@ def monitora_campo():
                     continue             
             else:
                 print(f"Parece que o Soul MV não está em execução | Contagem: {contador_atual}",flush=True) 
-                quit()
+                sys.exit()
                                 
         # Inicializa o driver se não estiver disponível
         driver = v.get_driver()
         if not driver:  
             if not hwnd:
                 ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
-                quit()
+                sys.exit()
             # Pausa para reduzir o consumo de CPU   
         time.sleep(1)     
 
