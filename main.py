@@ -35,26 +35,31 @@ def monitora_campo():
             break
     
     if not hwnd:
-        print('Sistema Soum MV parece não estar em execução!')
+        msg_atual('Sistema Soum MV parece não estar em execução!')
+        print(f'{msg_atual}',flush=True)
         sys.exit()
         
     # Verfica se existe alguma instância do Bot e finaliza.
     process_name = 'consulta_pac_'
     stop_process(process_name)
     # Inicializa o driver se não estiver disponível    
-    driver = v.get_driver()    
-    print(value)
+    driver = v.get_driver()   
     msg_atual = 'inicial'
     msg_anterior = ''
-    if driver:        
+    
+    if driver: 
+        # Verifica se deve encerrar o processo      
         if not driver:            
+            msg_atual = 'Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...'
+            print(msg_atual)
             ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
             sys.exit()
                
         while True:
             # Verifica se deve encerrar o processo
             if os.path.exists(v.stop_file): 
-                print("Arquivo stop.txt detectado. Finalizando a aplicação.",flush=True)
+                msg_atual('Arquivo stop.txt detectado. Finalizando a aplicação.')
+                print(f'{msg_atual}',flush=True)
                 break               
             
             for key,value in win_title.items():
@@ -67,29 +72,31 @@ def monitora_campo():
                     msg_atual = 'Favor seguir para a tela de login!'
                     if msg_atual != msg_anterior:
                         msg_anterior = msg_atual
-                        print(msg_atual)
+                        print(msg_atual,flush=True)
                     continue
                 case 'login':
                     msg_atual = 'Favor efetuar login!'
                     if msg_atual != msg_anterior:
                         msg_anterior = msg_atual
-                        print(msg_atual)
+                        print(msg_atual,flush=True)
                     continue
                 case 'form':                    
                     # Força inicialização do driver
                     try:
                         driver.switch_to.default_content()
                     except:
-                        ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
+                        msg_atual = 'Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...'
+                        print(msg_atual)
+                        ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)                       
                         sys.exit()
                         # Verifica se o form está aberto                               
                     aba = espera_elemento_presente(driver,By.CSS_SELECTOR,'.workspace-topapp-container > ul > li a[title="Conta Hospitalar (Std)"]',1)                                                                           
                     if not aba:
-                        if contador_atual != contador_anterior:
-                            contador_anterior = contador_atual
-                            print(f"Robô em execução, aguardando nova consulta...",flush=True)                                                        
-                            continue
-                        continue
+                        msg_atual = 'Robô em execução, aguardando nova consulta...'
+                        if msg_atual != msg_anterior:
+                            msg_anterior = msg_atual
+                            print(msg_atual,flush=True)
+                        continue                     
                     
             if hwnd:
                 try:                            
@@ -111,12 +118,11 @@ def monitora_campo():
                     
                     # Verifica se o nome do paciente mudou
                     if nm_pac_atual and nm_pac_atual != nm_pac_anterior:
-                        nm_pac_anterior = nm_pac_atual                        
+                        nm_pac_anterior = nm_pac_atual                                                  
                         print('Abrindo conexão...!',flush=True)                                    
                         con_oracle =  abre_conexao_oracle()
                         if not con_oracle:
-                            break                
-                        
+                            break   
                         print(f'Consultando o atendimento: {cd_atendimento}',flush=True)
                         cursor_oracle = con_oracle.cursor()                                    
                         cd_paciente = lista_atendimentos(cd_atendimento,cursor_oracle)
@@ -127,33 +133,43 @@ def monitora_campo():
                         
                         con_oracle.close()   
                         if alerta:                            
-                            print(f'PAC encontrado!',flush=True)                        
+                            msg_atual = 'PAC encontrado!'
+                            print(msg_atual,flush=True)                   
                             ctypes.windll.user32.MessageBoxW(
                                 hwnd, f"PACIENTE: {nm_pac_atual}\nCD PACIENTE: {cd_paciente[0]}",
                                 "Alerta de PAC", 0
                             )
-                            contador_atual +=1 
+                            contador_atual +=1
+                            msg_anterior = ''
                             #notifier.show_notifier('Atenção!', f"Paciente: {nm_pac_anterior}\nNúmero Atendimento: {cd_atendimento}") 
                             # print(f"Núm. Atendimento: {cd_atendimento} | Paciente: {nm_pac_atual} | Cd_Paciente: {cd_paciente[0]} ")
                     if contador_atual != contador_anterior:
-                        contador_anterior = contador_atual                            
-                        print(f"Robô em execução, aguardando nova consulta...",flush=True)
-                        
+                        msg_atual = 'Robô em execução, aguardando nova consulta...'
+                        if msg_atual != msg_anterior:
+                            msg_anterior = msg_atual
+                            print(msg_atual,flush=True)
+                    continue                     
                 except:
                     if contador_atual != contador_anterior:
-                        contador_anterior = contador_atual 
-                        print(f"Aguardando abertura do formulário de Conta Hospitalar | Contagem: {contador_atual}",flush=True)              
+                        msg_atual = 'Aguardando abertura do formulário de Conta Hospitalar | Contagem: '
+                        if msg_atual != msg_anterior:
+                            msg_anterior = msg_atual                            
+                            print(f'{msg_atual}{contador_atual}',flush=True)
+                        continue 
                     nm_pac_anterior = ''
                     continue             
-            else:
-                print(f"Parece que o Soul MV não está em execução | Contagem: {contador_atual}",flush=True) 
+            else:                
+                msg_atual ='Parece que o Soul MV não está em execução | Contagem: '
+                print(f'{msg_atual}{contador_atual}',flush=True)
                 sys.exit()
                                 
         # Inicializa o driver se não estiver disponível
         driver = v.get_driver()
         if not driver:  
             if not hwnd:
-                ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
+                msg_atual = 'Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...'
+                print(msg_atual)
+                ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)                
                 sys.exit()
             # Pausa para reduzir o consumo de CPU   
         time.sleep(1)     
