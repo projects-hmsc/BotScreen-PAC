@@ -35,7 +35,7 @@ def monitora_campo():
             break
     
     if not hwnd:
-        msg_atual('Sistema Soum MV parece não estar em execução!')
+        msg_atual = 'Parece que o Soul MV não está em execução!'
         print(f'{msg_atual}',flush=True)
         sys.exit()
         
@@ -50,9 +50,9 @@ def monitora_campo():
     if driver: 
         # Verifica se deve encerrar o processo      
         if not driver:            
-            msg_atual = 'Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...'
+            msg_atual = 'Parece que o Soul MV não está em execução!'
             print(msg_atual)
-            ctypes.windll.user32.MessageBoxW(0,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)
+            ctypes.windll.user32.MessageBoxW(0,msg_atual,"ROBÔ FINALIZANDO...", 0)
             sys.exit()
                
         while True:
@@ -85,9 +85,9 @@ def monitora_campo():
                     try:
                         driver.switch_to.default_content()
                     except:
-                        msg_atual = 'Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...'
+                        msg_atual = 'Parece que o Soul MV não está em execução!'
                         print(msg_atual)
-                        ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)                       
+                        ctypes.windll.user32.MessageBoxW(hwnd,msg_atual,"ROBÔ FINALIZANDO...", 0)                       
                         sys.exit()
                         # Verifica se o form está aberto                               
                     aba = espera_elemento_presente(driver,By.CSS_SELECTOR,'.workspace-topapp-container > ul > li a[title="Conta Hospitalar (Std)"]',1)                                                                           
@@ -167,9 +167,9 @@ def monitora_campo():
         driver = v.get_driver()
         if not driver:  
             if not hwnd:
-                msg_atual = 'Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...'
+                msg_atual = 'Parece que o Soul MV não está em execução!'
                 print(msg_atual)
-                ctypes.windll.user32.MessageBoxW(hwnd,"Soul MV parece não estar em execução.","ROBÔ FINALIZANDO...", 0)                
+                ctypes.windll.user32.MessageBoxW(hwnd,msg_atual,"ROBÔ FINALIZANDO...", 0)                
                 sys.exit()
             # Pausa para reduzir o consumo de CPU   
         time.sleep(1)     
