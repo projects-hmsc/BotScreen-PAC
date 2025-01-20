@@ -1,13 +1,16 @@
+from selenium.webdriver.common.by import By
 from auxiliares.log_file import record_log
 import  pygetwindow as gw
 import win32process
 import subprocess 
 import win32gui
+import auxiliares.variaveis as v
 #import win32con
 import pyautogui
 #import pywinauto
 import psutil
 import time
+import sys
 import os
 
 
@@ -15,6 +18,45 @@ import os
 pyautogui.FAILSAFE = False
 hWnd = gw.getAllTitles()
 
+
+# Função para verificar título sem alterar o foco
+def verificar_titulo_guia_cdp(driver):
+    titulos = v.win_title
+    v.nome_tela_mv = ''
+    v.titulo_guia = ''
+    cdp_connection = None  
+    cdp_connection = driver.execute_cdp_cmd("Target.getTargets", {})
+    for  key,titulo in titulos.items():
+        for target in cdp_connection['targetInfos']:
+            # print(target['title'])
+            if 'title' in target and titulo.strip().lower() in target['title'].strip().lower():
+                # print(titulo)
+                # print(target['title'])
+                v.nome_tela_mv = key
+                v.titulo_guia = titulo            
+                return True
+    return False
+
+
+# TUDO: MOVIDO PARA UMA FUNÇÃO
+    # A configuração abaixo (returnHwnd) atrela o modal ao aplicativo que o executou
+    # Já hwnd = None coloca o modal assima de qualquer tela.
+    # hwnd = ctypes.windll.user32.GetForegroundWindow()
+
+    
+# Verifica se o Soul MV está em execusão.
+def verificarSoulEmExecucao():
+    for key,value in v.win_title.items():
+        hwnd = returnHwnd(value)
+        if hwnd:
+            return True    
+    
+    if not hwnd:
+        # msg_atual = 'Parece que o Soul MV não está em execução!'
+        # print(f'{msg_atual}',flush=True)
+        return None
+        
+        
 def start_bot():
     """Inicia o bot executável se ele ainda não estiver em execução."""
     bot_pid = is_bot_running()
@@ -117,6 +159,50 @@ def get_first_window_handle(driver,title_fragment=""):
         return current_title
     except:
         return False
+
+
+def procuraObjetoNaGuia(driver,titulo_guia,texto_identificador):
+    # Título da guia do navegador que queremos verificar
+    titulo_guia = "SOULMV"
+    # Texto ou ID da aba interna (li) que você deseja procurar
+    texto_aba_interna = "Consulta Hospitalar (Sdt)"
+    # Obter todas as guias abertas no navegador
+    abas_navegador = driver.window_handles
+
+    # Variável para verificar se encontramos a aba interna
+    aba_interna_encontrada = False
+
+    # Iterar por todas as guias do navegador
+    for aba in abas_navegador:
+        # Alternar para a guia
+        driver.switch_to.window(aba)
+        
+        # Obter o título da guia atual
+        titulo_atual = driver.title
+        
+        # Verificar se é a guia desejada (SOULMV)
+        if titulo_guia in titulo_atual:
+            print(f"Guia '{titulo_atual}' encontrada!")
+            
+            try:
+                # Procurar pela aba interna (li) com o texto desejado
+                aba_interna = driver.find_element(By.XPATH, f"//div/ul/li[contains(text(), '{texto_aba_interna}')]")
+                
+                # Se encontrada, marque como verdadeira e exiba
+                aba_interna_encontrada = True
+                print(f"Aba interna '{texto_aba_interna}' encontrada!")
+            except:
+                print(f"Aba interna '{texto_aba_interna}' não encontrada.")
+            
+            break
+
+    # Exibir o resultado final
+    if not aba_interna_encontrada:
+        print(f"A aba interna '{texto_aba_interna}' não foi encontrada na guia '{titulo_guia}'.")
+
+    # Fechar o navegador (se necessário)
+    # driver.quit()
+
 
 
 def fndPid(title):

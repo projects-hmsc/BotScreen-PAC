@@ -26,9 +26,7 @@ def ativar_iframe(driver):
     container = espera_elemento_presente(driver, By.CLASS_NAME, 'workspace-app-container', 1)
     # Seleciona o segundo iframe e muda o contexto
     iframe = container.find_elements(By.TAG_NAME, "iframe")[1]
-    driver.switch_to.frame(iframe) 
-    
-     
+    driver.switch_to.frame(iframe)    
 
 
 def salvar_cookies(driver, caminho_arquivo):

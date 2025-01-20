@@ -19,7 +19,10 @@ icon_file = os.path.join(app_path,'assets','robo_notifier.png')
 driver_file = os.path.join(app_path,'chromedriver.exe')
 stop_file = os.path.join(app_path,'stop.txt')
 driver = None
-
+guia_atual = None
+win_title ={'menu':'MV - Tecnologia e Informação','login':'Central de Autenticação MV','form':'SOULMV'}
+nome_tela_mv = ''
+titulo_guia = ''
 # Função singleton para o driver
 _driver_instance = None
 
