@@ -38,9 +38,9 @@ def monitora_campo():
         while True:
             # Verifica se deve encerrar o processo
             if os.path.exists(v.stop_file): 
-                msg_atual('Arquivo stop.txt detectado. Finalizando a aplicação.')
-                print(f'{msg_atual}',flush=True)
-                break               
+                msg_atual= 'Arquivo stop.txt detectado. Finalizando a aplicação.'
+                ctypes.windll.user32.MessageBoxW(0,msg_atual,"SOUL MV", 0)  
+                return               
             
              # Verificar se o Soul está em execução
             if not verificar_titulo_guia_cdp(driver):
